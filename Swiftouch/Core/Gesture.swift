@@ -64,7 +64,7 @@ public enum Gesture: Hashable, Codable, Sendable, Identifiable {
         case .fiveFingerTap: return "五指点按"
         case .pinchIn: return "双指捏合（缩小）"
         case .pinchOut: return "双指张开（放大）"
-        case .mouseDrawn(let stroke): return "鼠标手势 · \(stroke.displayName)"
+        case .mouseDrawn(let stroke): return "鼠标手势 · \(stroke.displayName)（\(stroke.hint)）"
         }
     }
 

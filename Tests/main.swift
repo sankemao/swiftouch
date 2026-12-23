@@ -292,4 +292,29 @@ for stroke in MouseGestureStroke.allCases {
 passed += 1
 print("PASS  \(MouseGestureStroke.allCases.count) 个手势 ID 往返一致")
 
+// 识别器可输出的全部正交序列（1~3 段、相邻不同）都必须在可配置列表中，
+// 避免出现「已经识别出来、但列表里没有对应条目」的手势。
+do {
+    let axes: [MouseStrokeDirection] = [.up, .down, .left, .right]
+    var sequences: [MouseGestureStroke] = axes.map { MouseGestureStroke([$0]) }
+    for a in axes {
+        for b in axes where b != a {
+            sequences.append(MouseGestureStroke([a, b]))
+            for c in axes where c != b {
+                sequences.append(MouseGestureStroke([a, b, c]))
+            }
+        }
+    }
+    let set = Set(MouseGestureStroke.allCases)
+    guard set.count == MouseGestureStroke.allCases.count,
+          sequences.allSatisfy({ set.contains($0) }),
+          set.contains(MouseGestureStroke([.downRight])),
+          MouseGestureStroke(id: "right-down") != nil else {
+        print("FAIL  可配置手势未覆盖全部识别输出或存在重复")
+        exit(1)
+    }
+    passed += 1
+    print("PASS  可配置手势覆盖全部识别输出（共 \(set.count) 个）")
+}
+
 print("\(passed) tests passed")

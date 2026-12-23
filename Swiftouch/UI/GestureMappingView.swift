@@ -65,7 +65,9 @@ struct GestureMappingView: View {
         let action = settings.action(for: gesture, bundleID: bundleID)
         return HStack(spacing: 12) {
             Text(gesture.displayName)
-                .frame(width: 190, alignment: .leading)
+                .frame(width: 230, alignment: .leading)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
             Spacer(minLength: 8)
             Text(action.displayName)
                 .foregroundStyle(action.isConfigured ? .primary : .secondary)
